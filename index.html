@@ -1,0 +1,64 @@
+<html>
+<head>
+<title>bday_app By Dhanu</title>
+<style> 
+         *{font-size:40px; margin:auto; text-align:center;}
+           body{background-color:azure;}
+    
+
+</style>
+</head>
+    <body>
+      <br/>
+          <h1>Bday App</h1><br/>
+          <form onsubmit="operation()">
+          
+          <input type="submit"  value="Add"/>
+          <input type="submit"  value="Remove"/>
+          <input type="submit"  value="Show"/>
+
+</form>
+<h2 id="msg"></h2>
+
+<script>
+      let friends=["om","dhanu"];
+       function operation()
+    
+   {
+        event.preventDefault();
+        let action=document.activeElement.value;
+        let msg=document.getElementById("msg");
+        
+       if(action==="Add")
+       {
+          let n=prompt("Enter Name to be Added");
+          if(n.trim()!=="")
+         {
+              friends.push(n);
+         }
+
+       }
+       else if(action==="Remove")
+        {
+          let n=prompt("Enter Name to be Removed");
+          if(n.trim()!=="")
+           {
+              let pos=friends.indexOf(n);
+              if(pos!==-1)
+                  friends.splice(pos,1);
+              else
+                  alert(n+"not found");
+
+            } 
+            }
+
+              else if(action==="Show")
+         {
+                    msg.innerHTML=friends;
+
+         }
+    }
+
+</script>
+</body>
+</html>
